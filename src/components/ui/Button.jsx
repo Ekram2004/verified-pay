@@ -1,22 +1,26 @@
 import React from "react";
+import clsx from "clsx";
 
 const Button = ({
   children,
+  className,
   variant = "primary",
-  className = "",
+  disabled,
   ...props
 }) => {
+  const base =
+    "inline-flex items-center justify-center gap-2 rounded-2xl font-bold transition-all focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed";
+
   const variants = {
-    primary: "bg-vpay-primary text-white hover:bg-blue-700 shadow-md",
-    telebirr: "bg-telebirr text-white hover:bg-telebirr-dark shadow-md",
-    cbe: "bg-cbe text-white hover:bg-cbe-dark shadow-md",
-    outline: "border-2 border-gray-200 text-gray-600 hover:bg-gray-50",
-    ghost: "text-gray-500 hover:bg-gray-100",
+    primary: "bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-300",
+    telebirr: "bg-green-600 text-white hover:bg-green-700 focus:ring-green-300",
+    outline: "border-2 border-gray-200 text-gray-800 hover:bg-gray-100",
   };
 
   return (
     <button
-      className={`px-6 py-3.5 rounded-2xl font-bold flex items-center justify-center gap-2 ${variants[variant]} ${className}`}
+      disabled={disabled}
+      className={clsx(base, variants[variant], "px-6 py-4", className)}
       {...props}
     >
       {children}

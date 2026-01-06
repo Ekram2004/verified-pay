@@ -1,12 +1,11 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Home from "./pages/Home";
- import Auth from "./pages/Auth";
-// import Dashboard from "./pages/Dashboard";
-// import Profile from "./pages/Profile";
-// import Navbar from "./components/layout/Navbar";
-
-
+import Auth from "./pages/Auth";
+import Onboarding from "./pages/Onboarding"; 
+import Dashboard from "./pages/Dashboard";   
+// import Profile from "./pages/Profile";       
+// import Navbar from "./components/layout/Navbar"; 
 function App() {
   return (
     <AuthProvider>
@@ -16,8 +15,9 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Auth />} />
-            {/* <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/v/:slug" element={<Profile />} />  */}
+            <Route path="/onboarding" element={<Onboarding />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            {/* <Route path="/v/:slug" element={<Profile />} /> */}
           </Routes>
         </div>
       </Router>
